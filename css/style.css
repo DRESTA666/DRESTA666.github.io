@@ -1,0 +1,125 @@
+body {
+    margin: 0; padding: 0;
+    height: 100vh;
+    display: flex; justify-content: center; align-items: center; gap: 40px;
+    background-color: #2c3e50;
+    font-family: Arial, sans-serif;
+}
+
+/* TABLERO */
+#tablero-juego {
+    position: relative;
+    width: 800px; height: 600px;
+    background-color: #6d767e;
+    border: 8px solid white;
+    border-radius: 15px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    overflow: hidden;
+    transform-origin: top center; 
+}
+
+/* CALLES Y NOMBRES */
+.calle-horizontal {
+    position: absolute; left: 0; width: 100%; height: 0;
+    border-top: 2px dashed rgba(255,255,255,0.5); z-index: 1;
+}
+.calle-vertical {
+    position: absolute; top: 0; height: 100%; width: 0;
+    border-left: 2px dashed rgba(255,255,255,0.5); z-index: 1;
+}
+
+.nombre-calle {
+    position: absolute;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 3px;
+    pointer-events: none; z-index: 0;
+    text-transform: uppercase;
+}
+.nombre-calle.vertical { transform: rotate(90deg); transform-origin: left top; }
+
+/* MANZANAS */
+.manzana {
+    position: absolute;
+    width: 200px; height: 180px;
+    z-index: 5;
+}
+
+.pasto {
+    position: absolute; width: 100%;
+    background-color: #92b762;
+    /* Los bordes se definen en el HTML style para versatilidad */
+}
+
+.base-beige {
+    position: absolute; width: 100%;
+    background-color: #eae0d5; border-radius: 15px; border: 3px solid #5a5a5a;
+    display: flex; justify-content: center;
+    z-index: 2;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+}
+
+.edificio-gris {
+    width: 160px; height: 100px;
+    background-color: #e3e3e3; border: 2px solid #5a5a5a; border-radius: 10px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; font-weight: bold; font-size: 14px;
+}
+.edificio-gris img { width: 40px; height: 40px; margin-bottom: 5px; }
+
+/* DECORACIÓN */
+.arbusto {
+    position: absolute; width: 25px; height: 25px;
+    background-color: #6c8c44; border-radius: 50%;
+    box-shadow: 2px 2px 0px #4a632d; z-index: 1;
+}
+.arbusto.chico { width: 15px; height: 15px; }
+
+/* AUTO Y ANIMACIÓN (Aquí se arregla el teletransporte) */
+#contenedor-auto {
+    position: absolute;
+    top: 0; left: 0;
+    width: 0; height: 0;
+    z-index: 100;
+    /* Esta línea hace que el movimiento sea suave */
+    transition: transform 0.5s ease-in-out; 
+}
+
+#auto {
+    position: absolute;
+    width: 50px; height: 30px;
+    top: -15px; left: -25px; 
+    background-image: url('../img/pngwing.com.png');
+    background-size: contain; background-repeat: no-repeat; background-position: center;
+    transition: transform 0.3s ease; 
+}
+
+/* EFECTO FUEGO */
+.particula {
+    position: absolute;
+    width: 10px; height: 10px;
+    background-color: #ff9800; border-radius: 50%;
+    opacity: 0.8; pointer-events: none;
+    animation: desvanecer 0.5s forwards;
+}
+@keyframes desvanecer {
+    0% { transform: scale(1); opacity: 0.8; background-color: #ffeb3b; }
+    100% { transform: scale(2); opacity: 0; margin-top: -20px; }
+}
+
+/* CONTROLES */
+#controles {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    padding: 20px; background: rgba(255,255,255,0.1); border-radius: 20px;
+    z-index: 200;
+}
+.fila-medio { display: flex; gap: 10px; }
+.flecha { width: 50px; height: 50px; font-size: 24px; border-radius: 10px; border: none; cursor: pointer; transition: 0.2s; background-color: #f0f0f0;}
+.flecha:hover { background-color: #ffd700; transform: scale(1.1); }
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+    body { flex-direction: column; padding-top: 20px; gap: 10px; height: auto; overflow-y: auto; }
+    #controles { position: relative; margin-top: -150px; margin-bottom: 50px; }
+}

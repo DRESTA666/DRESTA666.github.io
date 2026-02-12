@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Juego de Direcciones Final</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div id="tablero-juego">
+        
+        <div class="calle-horizontal" style="top: 60px;"></div>
+        <div class="calle-horizontal" style="top: 315px;"></div>
+        <div class="calle-horizontal" style="top: 560px;"></div>
+        <div class="calle-vertical" style="left: 260px;"></div>
+        <div class="calle-vertical" style="left: 540px;"></div>
+
+        <div class="nombre-calle horizontal" style="top: 40px; left: 550px;">Jr. Ayaviri</div>
+        <div class="nombre-calle horizontal" style="top: 295px; left: 300px;">Carabaya</div>
+        <div class="nombre-calle horizontal" style="top: 540px; left: 50px;">Cahuide</div>
+        <div class="nombre-calle vertical" style="left: 270px; top: 200px;">Jr. Tumbes</div>
+        <div class="nombre-calle vertical" style="left: 550px; top: 200px;">Jr. Apurimac</div>
+
+        <div class="manzana" style="top: 110px; left: 20px;">
+            <div class="pasto" style="height: 60px; top: 0; border-radius: 15px 15px 0 0;">
+                <div class="arbusto" style="left: 10px; top: 10px;"></div>
+                <div class="arbusto" style="right: 10px; top: 20px;"></div>
+            </div>
+            <div class="base-beige" style="top: auto; bottom: 0; height: 140px; align-items: flex-end; padding-bottom: 10px;">
+                <div class="edificio-gris">
+                    <img src="img/farmacia.png" alt="Icon"> <span>Pharmacy</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="manzana" style="top: 110px; left: 300px;">
+            <div class="pasto" style="height: 60px; bottom: 0; border-radius: 0 0 15px 15px;">
+                 <div class="arbusto" style="right: 10px; bottom: 5px;"></div>
+                 <div class="arbusto chico" style="left: 10px; bottom: 10px;"></div>
+            </div>
+            <div class="base-beige" style="top: 0; height: 140px; align-items: flex-start; padding-top: 10px;">
+                <div class="edificio-gris">
+                    <img src="img/cafeteria.png" alt="Icon"> <span>Coffee Shop</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="manzana" style="top: 110px; left: 580px;">
+            <div class="pasto" style="height: 60px; top: 0; border-radius: 15px 15px 0 0;">
+                 <div class="arbusto" style="left: 20px; top: 15px;"></div>
+                 <div class="arbusto" style="right: 20px; top: 15px;"></div>
+            </div>
+            <div class="base-beige" style="top: auto; bottom: 0; height: 140px; align-items: flex-end; padding-bottom: 10px;">
+                <div class="edificio-gris">
+                    <img src="img/restaurante.png" alt="Icon"> <span>Restaurant</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="manzana" style="top: 340px; left: 20px;">
+            <div class="pasto" style="height: 100%; border-radius: 15px; background-color: #83a356;">
+                 <div class="arbusto" style="left: 20px; top: 20px;"></div>
+                 <div class="arbusto" style="right: 40px; top: 60px;"></div>
+                 <div class="arbusto chico" style="left: 60px; bottom: 40px;"></div>
+            </div>
+            <div class="base-beige parque-style" style="position: absolute; bottom: 20px; left: 20px; width: 160px; background: rgba(255,255,255,0.8); border: none; padding: 5px; border-radius: 10px;">
+                <div class="edificio-gris" style="height: 40px; width: 100%; border: none; background: none; flex-direction: row; gap: 10px;">
+                    <img src="img/parque-natural.png" alt="Icon" style="width: 30px; height: 30px;"> <span style="color: #2e7d32;">Central Park</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="manzana" style="top: 340px; left: 300px;">
+            <div class="pasto" style="height: 60px; bottom: 0; border-radius: 0 0 15px 15px;">
+                <div class="arbusto chico" style="left: 5px; bottom: 5px;"></div>
+                <div class="arbusto" style="right: 20px; bottom: 15px;"></div>
+            </div>
+            <div class="base-beige" style="top: 0; height: 140px; align-items: flex-start; padding-top: 10px;">
+                <div class="edificio-gris">
+                    <img src="img/supermercado.png" alt="Icon"> <span>Supermarket</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="manzana" style="top: 340px; left: 580px;">
+            <div class="pasto" style="height: 60px; top: 0; border-radius: 15px 15px 0 0;">
+                 <div class="arbusto" style="right: 30px; top: 10px;"></div>
+                 <div class="arbusto chico" style="left: 20px; top: 20px;"></div>
+            </div>
+            <div class="base-beige" style="top: auto; bottom: 0; height: 140px; align-items: flex-end; padding-bottom: 10px;">
+                <div class="edificio-gris">
+                    <img src="img/hospital.png" alt="Icon"> <span>Hospital</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="contenedor-auto">
+            <div id="auto"></div>
+        </div>
+    </div>
+    
+    <div id="controles">
+        <button id="btn-arriba" class="flecha">⬆️</button>
+        <div class="fila-medio">
+            <button id="btn-izquierda" class="flecha">⬅️</button>
+            <button id="btn-derecha" class="flecha">➡️</button>
+        </div>
+        <button id="btn-abajo" class="flecha">⬇️</button>
+    </div>
+    
+    <script src="js/scrip.js"></script>
+</body>
+</html>
